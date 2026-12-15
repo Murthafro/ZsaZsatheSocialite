@@ -1,6 +1,29 @@
 # Social Media Agent
 
-A blank, single-brand workflow for Devin, Muse or Grok Bot. Use it to interview your brand owner, get strategy approved, prepare a reviewable batch and learn from results. Choose the AI Avatar path, the Real-Footage / Personal path, or both for a hybrid. Nothing in this package connects an account or publishes.
+A blank, single-brand workflow for Devin, Muse, Grok Bot, Claude or ChatGPT. Use it to interview your brand owner, get strategy approved, prepare a reviewable batch and learn from results. Choose the AI Avatar path, the Real-Footage / Personal path, or both for a hybrid. Nothing in this package connects an account or publishes.
+
+## Quick start: bring your brand.html and your agent
+
+You need two things: your finished `brand.html` file and whichever AI agent you brought. You do not need to code.
+
+1. **Get the files.** Download this repository as a ZIP (green **Code** button, then **Download ZIP**) and unzip it, or use the clone command below.
+2. **Add your brand file.** Put your `brand.html` inside the `brand` folder. Your agent reads it first.
+3. **Load the agent rules into your agent.** Pick yours:
+
+| Your agent | What to do |
+|---|---|
+| Devin | Start a new private session, attach the original downloaded ZIP (it has no brand files in it) plus your `brand.html`, and say: "Follow AGENTS.md. Read brand/brand.html first, then start the interview." |
+| Muse | Paste the full text of `AGENTS.md` into your agent's instructions. Upload your `brand.html` and the `templates` folder files, then paste `prompts/interview-kickoff.md` to begin. |
+| Grok Bot | Paste `AGENTS.md` into the bot's instructions (or the first message). Attach your `brand.html` and the `templates` files, then paste `prompts/interview-kickoff.md`. Leave any posting tools disconnected. |
+| Claude | Create a Project. Paste `AGENTS.md` into the Project instructions and upload your `brand.html` and the `templates` files to the Project knowledge. Start a chat and paste `prompts/interview-kickoff.md`. |
+| ChatGPT | Create a Project (or a custom GPT). Paste `AGENTS.md` into the instructions and upload your `brand.html` and the `templates` files. Start a chat and paste `prompts/interview-kickoff.md`. |
+
+4. **Answer the interview.** The agent confirms what it found in your `brand.html`, then asks only about what is missing, one round at a time.
+5. **Approve your strategy, then your posts.** The agent drafts; you approve, revise or skip each post. Nothing is posted for you.
+
+Keep your filled-in strategy, logins and results private. Never paste passwords or API keys into the chat.
+
+## Full steps
 
 Use the ZIP now, or clone the public repository once the bundle has been published there:
 

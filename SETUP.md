@@ -22,6 +22,8 @@ Keep the blank Markdown and HTML strategies in sync if you maintain both. Choose
 | Devin | Open your private workspace with this package. Start a session that follows AGENTS.md and provide the interview kickoff prompt. |
 | Muse | Add AGENTS.md as the agent's private instructions or give it the full text at task start; supply the templates and kickoff as private context. |
 | Grok Bot | Add AGENTS.md to the bot's private instructions or active task context and attach the templates and kickoff. Keep publishing tools disconnected. |
+| Claude | Create a private Project, put AGENTS.md in the Project instructions, upload brand.html and the templates as Project knowledge, then start a chat with the kickoff prompt. |
+| ChatGPT | Create a private Project or custom GPT, put AGENTS.md in its instructions, upload brand.html and the templates, then start a chat with the kickoff prompt. |
 
 If your runner cannot follow relative paths, attach the needed Markdown files directly. If it cannot execute Python, use the templates and conduct the validation steps manually (or run locally and share only necessary, non-secret validation results). Tools are optional and require Python 3.9+ with no packages. From the bundle root:
 
