@@ -12,7 +12,7 @@ You need two things: your finished `brand.html` file and whichever AI agent you 
 
 | Your agent | What to do |
 |---|---|
-| Devin | Start a new session, attach this folder (or the ZIP) and your `brand.html`, and say: "Follow AGENTS.md. Read brand/brand.html first, then start the interview." |
+| Devin | Start a new private session, attach the original downloaded ZIP (it has no brand files in it) plus your `brand.html`, and say: "Follow AGENTS.md. Read brand/brand.html first, then start the interview." |
 | Muse | Paste the full text of `AGENTS.md` into your agent's instructions. Upload your `brand.html` and the `templates` folder files, then paste `prompts/interview-kickoff.md` to begin. |
 | Grok Bot | Paste `AGENTS.md` into the bot's instructions (or the first message). Attach your `brand.html` and the `templates` files, then paste `prompts/interview-kickoff.md`. Leave any posting tools disconnected. |
 | Claude | Create a Project. Paste `AGENTS.md` into the Project instructions and upload your `brand.html` and the `templates` files to the Project knowledge. Start a chat and paste `prompts/interview-kickoff.md`. |
