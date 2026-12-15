@@ -1,0 +1,8 @@
+{
+  "accounts": [
+    {"platform": "instagram", "account_id": "[ACCOUNT_ID]", "enabled": false},
+    {"platform": "tiktok", "account_id": "[ACCOUNT_ID]", "enabled": false},
+    {"platform": "youtube", "account_id": "[ACCOUNT_ID]", "enabled": false},
+    {"platform": "linkedin", "account_id": "[ACCOUNT_ID]", "enabled": false}
+  ]
+}

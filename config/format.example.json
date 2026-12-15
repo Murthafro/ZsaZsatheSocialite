@@ -1,0 +1,11 @@
+{
+  "platform": "instagram",
+  "format": "video",
+  "width": 1080,
+  "height": 1920,
+  "text_boxes": [[120, 275, 700, 370], [180, 1240, 820, 1380]],
+  "head_present": true,
+  "head_box": [340, 420, 680, 1010],
+  "moving_frame_one": true,
+  "hook_hold_seconds": 5.5
+}

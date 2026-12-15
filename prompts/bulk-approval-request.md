@@ -1,0 +1,3 @@
+# Bulk approval request
+
+Present [PACK ID / REVISION] and [STRATEGY REVISION] privately. For every item, show [POST ID / VERSION], the final previews and ordered immutable asset versions, exact copy and CTA/destination, rights and visual QA, explicit platform + account ID, and exact date/time/timezone. Put unresolved items in a separate HOLD list. Ask the owner to reply with “approve [POST ID / VERSION],” “revise [POST ID / VERSION]: [CHANGES],” or “skip [POST ID / VERSION].” Accept “approve all in [PACK ID / REVISION]” only for an unambiguous frozen ready list. Record exact payload, decision, approver and timestamp privately; mark silence or ambiguity pending. Reapproval is required on changes. No dispatch from this prompt.

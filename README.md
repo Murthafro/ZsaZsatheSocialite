@@ -1,2 +1,18 @@
-# ZsaZsatheSocialite
-Whitelabeled social media agent settings, templates, and onboarding interview for HOT GIRLS DONT WORK.
+# Social Media Agent
+
+A blank, single-brand workflow for Devin, Muse or Grok Bot. Use it to interview your brand owner, get strategy approved, prepare a reviewable batch and learn from results. Choose the AI Avatar path, the Real-Footage / Personal path, or both for a hybrid. Nothing in this package connects an account or publishes.
+
+Use the ZIP now, or clone the public repository once the bundle has been published there:
+
+```sh
+git clone https://github.com/Murthafro/ZsaZsatheSocialite.git social-media-agent
+cd social-media-agent
+```
+
+1. Follow [SETUP.md](SETUP.md) and load [AGENTS.md](AGENTS.md) as the operating instructions.
+2. Put your existing guide at [brand/brand.html](brand/brand.html) in the private workspace. Ask the agent to read it first for palette, typography, voice, positioning and offers, then use the [nine-round interview](templates/01-onboarding-interview.md) only to confirm answers and close gaps.
+3. Fill the [canonical strategy](templates/02-brand-strategy-template.md) in private. Choose the AI Avatar strategy ([Markdown](templates/ai-avatar-brand-strategy.template.md) · [HTML](templates/html/ai-avatar-brand-strategy.template.html)) or the Real-Footage / Personal strategy ([Markdown](templates/real-footage-brand-strategy.template.md) · [HTML](templates/html/real-footage-brand-strategy.template.html)). Get exact-revision approval before drafting.
+4. Use the [visual guide](templates/03-visual-and-framing-spec.md), [hook playbook](templates/04-hook-and-pillar-playbook.md) and [production workflows](templates/05-video-and-carousel-workflows.md) to prepare a frozen batch. Review it before routing any content, even manually.
+5. Review verified outcomes privately and bring one next test into planning.
+
+See [MANIFEST.md](MANIFEST.md) for files. Keep all completed context and credentials out of this package and its Git history.

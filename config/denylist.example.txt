@@ -1,0 +1,4 @@
+# Replace placeholders with local sensitive terms or variants, one per line.
+[PRIVATE_NAME]
+[PRIVATE_IDENTIFIER]
+[PRIVATE_SOURCE_REFERENCE]

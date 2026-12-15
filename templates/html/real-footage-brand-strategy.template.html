@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[BRAND_NAME] · Real-Footage / Personal</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: rgb(245 246 248); --panel: white; --ink: rgb(26 32 41);
+  --muted: rgb(66 75 86); --rule: rgb(211 217 223); --accent: rgb(30 71 95);
+  --soft: rgb(226 237 242); --media: rgb(238 240 243); --subject: rgb(176 188 198);
+  --chrome: rgb(85 92 102); --chrome-text: white; --outline: rgb(60 76 92);
+  --hook: rgb(211 224 233); --subtitles: rgb(228 233 237); --crown: rgb(40 86 107);
+  --title-font: ui-serif, Georgia, serif; --body-font: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 var(--body-font); }
+main, nav { width: min(1200px, calc(100% - 2rem)); margin-inline: auto; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+a { color: var(--accent); text-underline-offset: .16em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: .2rem; }
+h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -.025em; scroll-margin-top: 1rem; }
+h1, h2 { font-family: var(--title-font); }
+h1 { margin: 1.3rem 0 .6rem; font-size: clamp(2rem, 5vw, 3.7rem); }
+h2 { margin-top: 2.7rem; padding-top: .8rem; border-top: 2px solid var(--rule); font-size: clamp(1.5rem, 4vw, 2.4rem); }
+h3 { margin-top: 1.8rem; font-size: 1.25rem; }
+p, ul, ol, footer { max-width: 85ch; }
+li + li { margin-top: .35rem; }
+.strap { color: var(--muted); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 750; margin-top: 1.7rem; }
+.table-wrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--rule); border-radius: .45rem; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: .93rem; }
+td, th { padding: .6rem .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+th { background: var(--soft); }
+tr:last-child td { border-bottom: 0; }
+.diagram-area { background: var(--panel); border: 1px solid var(--rule); padding: clamp(.75rem, 2vw, 1.5rem); margin: 1.5rem 0; border-radius: .7rem; }
+.diagram-area h3:first-child { margin-top: 0; }
+.visual-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 226px), 1fr)); gap: .75rem; }
+figure { margin: 0; }
+.diagram-card { display: flex; flex-direction: column; gap: .5rem; min-width: 0; padding: .65rem; border: 1px solid var(--rule); border-radius: .55rem; background: var(--page); }
+.diagram-card figcaption { font-size: .86rem; }
+.diagram-card figcaption strong { display: block; color: var(--ink); font-size: .97rem; }
+svg { display: block; max-width: 100%; width: 100%; height: auto; max-height: 440px; margin-inline: auto; }
+.canvas { fill: var(--media); stroke: var(--outline); stroke-width: 1; }
+.crop { fill: none; stroke: var(--outline); stroke-width: 1.4; stroke-dasharray: 5 3; }
+.cutoff { stroke: var(--crown); stroke-width: 2; }
+.head-area { fill: none; stroke: var(--outline); stroke-width: 1; stroke-dasharray: 2 2; }
+.subject { fill: var(--subject); stroke: var(--outline); stroke-width: .8; }
+.svg-hook { fill: var(--hook); stroke: var(--outline); stroke-width: 1; }
+.svg-copy { fill: var(--subtitles); stroke: var(--outline); stroke-width: 1; }
+.svg-ui { fill: var(--chrome); }
+.svg-text, .svg-ui-text { font: 740 9px var(--body-font); fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
+.svg-ui-text { fill: var(--chrome-text); font-size: 8px; }
+.legend, .flow, .swatches { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 1rem; padding: 0; list-style: none; }
+.legend li, .flow li, .swatches li { margin: 0; padding: .32rem .5rem; border: 1px solid var(--rule); border-radius: .4rem; }
+.legend .dashed { border-style: dashed; border-color: var(--outline); }
+.legend .solid { border-bottom: 2px solid var(--crown); }
+.legend .tint, .flow li { background: var(--soft); }
+.legend .gray { background: var(--chrome); color: var(--chrome-text); }
+.preview-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: .75rem; margin-bottom: 1rem; }
+.profile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .26rem; max-width: 390px; }
+.tile { aspect-ratio: 3/4; min-width: 0; overflow-wrap: anywhere; background: var(--media); border: 1px solid var(--rule); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: .12rem; font-size: clamp(.63rem, 1.8vw, .85rem); text-align: center; }
+.tile .head { display: block; border: 1px solid var(--outline); border-radius: 55%; background: var(--subject); width: 42%; aspect-ratio: 4/5; margin-bottom: .3rem; }
+.tile.pinned { border: 2px solid var(--accent); }
+.swatches li:nth-child(2) { background: var(--ink); color: var(--panel); }
+.swatches li:nth-child(3) { background: var(--soft); }
+.cover-pair .tile { aspect-ratio: 4/5; }
+.cover-pair > figure + figure { margin-top: .6rem; }
+.production-examples { margin: .75rem 0; }
+.direct-hook { fill: var(--ink); font-size: 13px; }
+.demo-proof { fill: var(--soft); stroke: var(--outline); stroke-width: 1; }
+footer { padding: 1rem 0 2rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<nav aria-label="Strategy contents"><a href="#01-introduction">01 · Introduction</a><a href="#02-goals-and-opportunities">02 · Goals and opportunities</a><a href="#03-content-and-creative">03 · Content and creative</a><a href="#visual-diagrams">Visual diagrams</a><a href="#04-strategy-deep-dive">04 · Strategy deep dive</a><a href="#05-launch-package-and-next-steps">05 · Launch package and next steps</a><a href="#what-we-don-t-do">What We Don&#x27;t Do</a></nav>
+<main>
+<p class="strap">Reusable canonical strategy · Real-Footage / Personal</p>
+<h1 id="brand-name-real-footage-personal-strategy">[BRAND_NAME] · Real-Footage / Personal Strategy</h1>
+<p><strong>Owner / delegate:</strong> [APPROVER / SCOPE] · <strong>Revision / effective date:</strong> [REVISION / DATE] · <strong>Decision:</strong> [DRAFT / APPROVED AT] · <strong>Private source of truth:</strong> <a href="../../brand/brand.html">brand.html</a></p>
+<p>Read the guide first for positioning, audience, voice, offers, colors and type. Use the interview for missing decisions and rights. Keep source material, proofs and approval records private. The <a href="#visual-diagrams">illustrated HTML edition</a> contains native placement, profile and story diagrams.</p>
+<h2 id="01-introduction">01 · Introduction</h2>
+<ul>
+<li><strong>Positioning and point of view:</strong> [ONE-LINE PROMISE] · [AUDIENCE SITUATION] · [WHAT IS DIFFERENT] · [OFFER AND CURRENT STATUS]. Ground authority in lived choices and verified credentials, not generic expertise claims.</li>
+<li><strong>Audience and boundaries:</strong> [PRIMARY / SECONDARY] · [SPOKEN COMPLAINTS] · [WANTS / OBJECTIONS / TRIGGERS] · [AREAS NOT FOR PUBLIC VIEW]. Define how a follower should feel and act without declaring what they ought to be.</li>
+<li><strong>Personality and language:</strong> [TONE PAIRS] · [VOICE CUES] · [LANGUAGE TO USE / AVOID] · [VERBATIM OWNER QUOTES VS DRAFT COPY] · [CONTROVERSIAL TOPICS AND BOUNDARY].</li>
+<li><strong>Editorial story and scope:</strong> [ORIGIN / CHANGE / WHAT'S STILL UNRESOLVED] · [GOAL PERIOD] · [APPROVER / RIGHTS BOUNDARIES]. Use exact first-person accounts only after verification; don't invent closure.</li>
+</ul>
+<h2 id="02-goals-and-opportunities">02 · Goals and opportunities</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Opportunity</th>
+<th>Baseline and target (private)</th>
+<th>Decision signal / date / owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positioning</td>
+<td>[BIO, PROFILE AND PINNED PROOF ALIGNMENT]</td>
+<td>[CURRENT → DESIRED RECOGNITION]</td>
+<td>[SIGNAL / DATE / OWNER]</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>[NATIVE REACH AND REPEATABLE FORMATS]</td>
+<td>[CURRENT → TARGET]</td>
+<td>[SIGNAL / DATE / OWNER]</td>
+</tr>
+<tr>
+<td>Engaged community</td>
+<td>[MEANINGFUL REPLIES, SAVES, SHARES OR RETURN VISITS]</td>
+<td>[CURRENT → TARGET]</td>
+<td>[SIGNAL / DATE / OWNER]</td>
+</tr>
+<tr>
+<td>Action or relationship</td>
+<td>[TESTED OFFER OR INVITATION]</td>
+<td>[CURRENT → TARGET]</td>
+<td>[SIGNAL / DATE / OWNER]</td>
+</tr>
+<tr>
+<td>Sustainable production</td>
+<td>[OWNER TIME, CLEARED ARCHIVE, CONSISTENT REVIEW]</td>
+<td>[CURRENT → CAPACITY]</td>
+<td>[SIGNAL / DATE / OWNER]</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="03-content-and-creative">03 · Content and creative</h2>
+<h3 id="editorial-pillars-and-recurring-series">Editorial pillars and recurring series</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pillar / purpose</th>
+<th>Real material</th>
+<th>Repeatable formats</th>
+<th>Guardrail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[INTERPRETIVE LENS / DISCOVERY]</td>
+<td>[OBSERVATION / VERIFIED CONTEXT]</td>
+<td>[DIRECT TO CAMERA / WRITTEN INSIGHT]</td>
+<td>Distinguish fact from interpretation</td>
+</tr>
+<tr>
+<td>[LIVED PRACTICE / CONNECTION]</td>
+<td>[OBSERVABLE CHOICE OR SKILL]</td>
+<td>[DEMO / LOCATION INSERT / EXERCISE]</td>
+<td>No performance of someone else's voice</td>
+</tr>
+<tr>
+<td>[FIRST-PERSON STORY / PROOF]</td>
+<td>[TURNING POINT / OUTCOME / LIMITS]</td>
+<td>[SOLO STORY / CAROUSEL]</td>
+<td>Preserve context and permission</td>
+</tr>
+<tr>
+<td>[GUEST PERSPECTIVE / COMMUNITY]</td>
+<td>[CLEARED INTERVIEW / GUEST STORY]</td>
+<td>[EXCERPT / FULL VERSION IF PLANNED]</td>
+<td>No booking, disclosure or promotion before consent</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Concept card:</strong> [SOURCE BANK ID] · [PILLAR / SERIES] · [ORIGINAL PREMISE] · [VERIFIABLE DETAIL] · [HOOK + FIRST ACTION] · [SHOT OR SLIDE PLAN] · [ONE NEXT STEP] · [JOB / KPI] · [RIGHTS / FINAL REVIEW / FALLBACK]. Label ideas, drafts, cleared assets and shipped items separately; a bank row is never an approval.</p>
+<h3 id="hook-playbook">Hook Playbook</h3>
+<p>Write two filmed openings plus at least one alternate draft for the same payoff. Start with movement and enough detail to orient a muted viewer. Keep the title readable for 5–6 seconds while footage moves. On-screen headline and verbatim spoken words may have different jobs but must not contradict one another.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hook variant</th>
+<th>Draft field</th>
+<th>Evidence and edit check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scene-first / lived choice</td>
+<td>[SPECIFIC ACTION AND TENSION]</td>
+<td>Consented footage shows the moment or the retelling is plainly labeled</td>
+</tr>
+<tr>
+<td>Result-first</td>
+<td>[OBSERVABLE OUTCOME]</td>
+<td>Right-sized proof and a truthful account of how it happened</td>
+</tr>
+<tr>
+<td>Expectation reversal</td>
+<td>[BELIEF → ACTUAL CONSEQUENCE]</td>
+<td>Compare like cases or qualify the limits; no false causality</td>
+</tr>
+<tr>
+<td>Recognizable frustration → next step</td>
+<td>[VIEWER SYMPTOM] → [TRY THIS]</td>
+<td>One tested action, no unsupported advice</td>
+</tr>
+<tr>
+<td>Honest mistake or experiment</td>
+<td>[WHAT CHANGED AND WHY]</td>
+<td>Verify timeline; preserve uncertainty and report misses</td>
+</tr>
+<tr>
+<td>Verbatim quote or contrasting delivery</td>
+<td>[EXACT APPROVED LINE / TAKE OPTIONS]</td>
+<td>Distinguish own and third-party words; clear rights or use an original fallback</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="profile-and-visual-system">Profile and visual system</h3>
+<ul>
+<li><strong>Brand guide carry-forward:</strong> [PALETTE ROLES / CONTRAST / FONT FAMILY, WEIGHTS AND LICENSE] · [APPROVED LOCKUP / ICON SET / CROPS] · [ASSETS SPECIFICALLY APPROVED FOR PUBLIC USE]. Keep each mark in its authorized context; no invented variants. Do not apply a brand package to a bare personal scene by default.</li>
+<li><strong>Profile photo:</strong> owner-cleared real face, clean whole-head circle and small-size legibility. <strong>Bio:</strong> [WHO / WHAT TO EXPECT / VERIFIED CREDENTIAL IF USED / TESTED LINK]. Preview hierarchy without claiming credentials not confirmed.</li>
+<li><strong>Pinned map and profile:</strong> [PIN 1 ORIGIN / PIN 2 PROFILE PROMISE / PIN 3 RECENT PROOF]. [HIGHLIGHT ROLES / ORIGINAL ART / CIRCULAR CROP]. Review real scenes, proof and teaching together rather than filling a grid with identical title cards.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Left</th>
+<th>Center</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start here</td>
+<td>[ORIGIN / PIN]</td>
+<td>[WHO AND WHY / PIN]</td>
+<td>[PROOF / PIN]</td>
+</tr>
+<tr>
+<td>Weekly rhythm</td>
+<td>[ON-CAMERA STORY]</td>
+<td>[UTILITY CAROUSEL]</td>
+<td>[LIVE DEMO]</td>
+</tr>
+<tr>
+<td>Ongoing library</td>
+<td>[COMMUNITY PROMPT]</td>
+<td>[VERIFIED ACHIEVEMENT]</td>
+<td>[SERIES OR GUEST]</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="approved-reel-modes-and-assembly">Approved Reel modes and assembly</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Direct editorial</th>
+<th>Contrast-backed editorial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First frame</td>
+<td>Facial or physical action already in motion; no freeze frame</td>
+<td>Real movement and proof behind a clearly separated headline</td>
+</tr>
+<tr>
+<td>Hook</td>
+<td>Verbatim headline with readable type and optional short accent</td>
+<td>Solid or high-opacity rounded backing; high-contrast type and short padding</td>
+</tr>
+<tr>
+<td>Placement</td>
+<td>Top safe lane, eyes and hair clear</td>
+<td>Box entirely off face and evidence; tighten the lane for UI</td>
+</tr>
+<tr>
+<td>After hook</td>
+<td>One or two caption lines; optional cleared insert when it serves the story</td>
+<td>Keep subtitles independent from the box; don't add an identity/category bug by default</td>
+</tr>
+<tr>
+<td>Ending</td>
+<td>Finish on footage and the actual line/action</td>
+<td>No ornamental outro or logo end card unless explicitly approved</td>
+</tr>
+</tbody>
+</table></div>
+<p>Record [MODE / VERBATIM TRANSCRIPT / LEAD, CHEST CAPTIONS AND END] · [ELIGIBLE B-ROLL / PERMISSIONS / TAG AND TEXT RULES]. Review [POSTER FRAME A: DIRECT], [POSTER FRAME B: BOXED] and [FINAL FRAME]. Opening → uninterrupted footage under hook → stakes → evidence → turn → payoff → one next step. Confirm proof readability by around second one, muted comprehension by second three and 5–6s hold. Preserve room tone and intentional beats; no editing that changes meaning.</p>
+<h3 id="native-cut-ui-diagrams-and-safe-lanes">Native-cut UI diagrams and safe lanes</h3>
+<p><a href="#visual-diagrams">Open the illustrated gallery</a>. Dashed means crop/focus; tinted means hook, whole-head and caption test; solid line is crown cutoff; gray represents native chrome. Use these as editing guides only. Guides below are conservative house lanes in x/y pixels, not platform specifications. Intersect with the <a href="../03-visual-and-framing-spec.md">common framing spec</a> and tighter native preview.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Hook box (x/y)</th>
+<th>Caption box (x/y)</th>
+<th>Head / preview and gray chrome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instagram Reels · 1080 × 1920</td>
+<td>96–840 / 260–600</td>
+<td>96–840 / 1160–1390</td>
+<td>3:4 center rehearsal; verify profile, full player and feed; reserve top nav, right actions, account, caption, sound</td>
+</tr>
+<tr>
+<td>Instagram carousel · 1080 × 1350</td>
+<td>[APPROVED COVER BOX]</td>
+<td>[APPROVED SLIDE BOX]</td>
+<td>4:5 feed to 3:4 profile; reserve badge and footer; verify slide 1 and sequence</td>
+</tr>
+<tr>
+<td>TikTok · 1080 × 1920</td>
+<td>100–805 / 300–605</td>
+<td>100–805 / 1080–1340</td>
+<td>Full FYP and profile cover; reserve top tabs, right actions, creator, sound and nav</td>
+</tr>
+<tr>
+<td>YouTube Shorts · 1080 × 1920</td>
+<td>100–825 / 260–590</td>
+<td>100–825 / 1080–1380</td>
+<td>Shorts shelf, channel and player; reserve metadata, right actions, subscribe and sound</td>
+</tr>
+<tr>
+<td>LinkedIn · 1080 × 1350</td>
+<td>[APPROVED FEED HOOK / OFF FACE]</td>
+<td>[APPROVED CAPTION / CLEAR OF PLAYER]</td>
+<td>Feed, profile activity and document first page; square stress test; reserve author, controls, captions</td>
+</tr>
+<tr>
+<td>YouTube long-form thumbnail · 1280 × 720, optional</td>
+<td>[SEPARATE OWNER-APPROVED THUMBNAIL TITLE]</td>
+<td>Not a Reel caption surface</td>
+<td>Test whole head/title at 160 × 90; reserve timestamp and metadata; no inherited approval</td>
+</tr>
+<tr>
+<td>LinkedIn square alternate · 1080 × 1080, optional</td>
+<td>[OWNER-VALIDATED SQUARE LANE]</td>
+<td>[CHECK ACTUAL PLAYER]</td>
+<td>Recompose independently; no assumed 4:5 fallback</td>
+</tr>
+</tbody>
+</table></div>
+<p>On device: test expanded captions and controls; record [DEVICE / APP VERSION / DATE / SURFACES / RESULT]. Stress-test the centered crop; for any cropped image keep the crown at least 4% of source height below the crop top, or lower if the common guide is tighter. Keep the full head and hair inside with chin clear, including alternate covers. Tighten the title, reframe or replace; changes after approval need separate review. Long-form and square alternatives are human-reviewed, outside the numeric checker.</p>
+<h3 id="facial-aesthetics-identity-lock">Facial Aesthetics &amp; Identity-Lock</h3>
+<p>This is a faithful real-footage reference, not a synthesis brief. With explicit consent record [REAL PROFILE PHOTO], [FRONT / BOTH THREE-QUARTER / SIDE], [NEUTRAL / SMILING / SPEAKING], [DATED OWNER-CLEARED REFERENCES]. Lock observable [PROPORTIONS / LANDMARKS / SKIN TEXTURE / MARKS / HAIR / AGE APPEARANCE / VOICE]. Keep natural asymmetry and movement; allow consented wardrobe and lighting variation. Reject face slimming, erased features, altered complexion, age change, unmatched clip/voice, warped hands/teeth, or an endorsement or scene the person did not live. Compare frame one, a mid-expression and final frame. Use a verified real clip or neutral graphic instead of uncertain likeness. Separate express consent and exact asset approval are required for a cloned voice or synthetic appearance; apply required disclosures without treating likeness references as permission.</p>
+
+
+<section class="diagram-area" id="visual-diagrams" aria-label="Framing and native preview diagrams">
+<h3>Visual diagrams · native preview bench</h3>
+<p>Neutral cards and silhouettes are placeholders, not finished artwork. Replace them with rights-cleared private work. Use <a href="../../brand/brand.html">brand.html</a> for palette and type roles; do not infer a look from these guide colors.</p>
+<ul class="swatches"><li>[SURFACE]</li><li>[INK]</li><li>[ACCENT]</li><li>[HEADING / BODY / CAPTION TYPE]</li></ul>
+<div class="preview-pair">
+  <figure class="diagram-card"><figcaption><strong>Profile / home rehearsal</strong>3 × 3 grid · heavy outlines indicate the proposed top three pins</figcaption><div class="profile-grid"><div class="tile pinned"><span class="head" aria-hidden="true"></span>Origin</div><div class="tile pinned"><span class="head" aria-hidden="true"></span>Who &amp; why</div><div class="tile pinned"><span class="head" aria-hidden="true"></span>Proof</div><div class="tile"><span class="head" aria-hidden="true"></span>On-camera</div><div class="tile"><span class="head" aria-hidden="true"></span>Utility</div><div class="tile"><span class="head" aria-hidden="true"></span>Live demo</div><div class="tile"><span class="head" aria-hidden="true"></span>Conversation</div><div class="tile"><span class="head" aria-hidden="true"></span>Evidence</div><div class="tile"><span class="head" aria-hidden="true"></span>Series / guest</div></div></figure>
+  <div class="cover-pair">
+    <figure class="diagram-card"><figcaption><strong>Carousel continuity rehearsal</strong>One outfit and identity; vary only shot, context and story beat</figcaption><div class="profile-grid"><div class="tile"><span class="head" aria-hidden="true"></span>Cover</div><div class="tile"><span class="head" aria-hidden="true"></span>Decision</div><div class="tile"><span class="head" aria-hidden="true"></span>Evidence</div></div></figure>
+    <figure class="diagram-card"><figcaption><strong>Private reference checks</strong>Compare character lock or faithful real footage before applying a native crop</figcaption><div class="profile-grid"><div class="tile"><span class="head" aria-hidden="true"></span>Real frontal</div><div class="tile"><span class="head" aria-hidden="true"></span>Real three-quarter</div><div class="tile"><span class="head" aria-hidden="true"></span>Real profile</div></div></figure>
+  </div>
+</div>
+<h4>Clean master → destination-specific companion cuts</h4>
+<ol class="flow"><li>01 Clean moving master</li><li>02 Native crop / cover / hook</li><li>03 Gray chrome rehearsal</li><li>04 Native on-device review</li><li>05 Frozen exact version</li></ol>
+<div class="visual-cards production-examples"><figure class="diagram-card"><figcaption><strong>Clean master</strong>Placeholder for an authorized full-bleed frame; no embedded guides or UI.</figcaption><svg role="img" aria-label="Clean reference frame, subject and proof without native overlay" viewBox="0 0 270 360"><rect class="canvas" x="1" y="1" width="268" height="358" rx="6"></rect><path class="subject" d="M 64.35 234.54 Q 66.5 188.98 131 184.96 Q 195.5 188.98 197.65 234.54 Z"></path><ellipse class="subject" cx="131" cy="126" rx="43" ry="67"></ellipse><text class="svg-text" x="131" y="126">SUBJECT</text><rect class="demo-proof" x="151" y="225" width="100" height="64" rx="3"></rect><text class="svg-text" x="201" y="257">PROOF AREA</text></svg></figure><figure class="diagram-card"><figcaption><strong>Mode 1 · direct editorial</strong>Check readable hierarchy, full head and independent subtitle lane.</figcaption><svg role="img" aria-label="Mode 1 · direct editorial, title and whole head separated" viewBox="0 0 270 360"><rect class="canvas" x="1" y="1" width="268" height="358" rx="6"></rect><path class="subject" d="M 74.2 245.34 Q 76 206.58 130 203.16 Q 184 206.58 185.8 245.34 Z"></path><ellipse class="subject" cx="130" cy="153" rx="36" ry="57"></ellipse><text class="svg-text" x="130" y="153">SUBJECT</text><text class="svg-text direct-hook" x="132" y="56">[VERBATIM HOOK]</text><rect class="svg-copy" x="28" y="249" width="184" height="29" rx="3"></rect><text class="svg-text" x="120" y="263.5">[CAPTIONS AFTER OPEN]</text></svg></figure><figure class="diagram-card"><figcaption><strong>Mode 2 · contrast-backed editorial</strong>Check readable hierarchy, full head and independent subtitle lane.</figcaption><svg role="img" aria-label="Mode 2 · contrast-backed editorial, title and whole head separated" viewBox="0 0 270 360"><rect class="canvas" x="1" y="1" width="268" height="358" rx="6"></rect><path class="subject" d="M 74.2 245.34 Q 76 206.58 130 203.16 Q 184 206.58 185.8 245.34 Z"></path><ellipse class="subject" cx="130" cy="153" rx="36" ry="57"></ellipse><text class="svg-text" x="130" y="153">SUBJECT</text><rect class="svg-hook" x="25" y="37" width="200" height="41" rx="10"></rect><text class="svg-text" x="125" y="57.5">[VERBATIM HOOK]</text><rect class="svg-copy" x="28" y="249" width="184" height="29" rx="3"></rect><text class="svg-text" x="120" y="263.5">[CAPTIONS AFTER OPEN]</text></svg></figure></div>
+<ul class="legend"><li class="dashed">Dashed · crop / head focus</li><li class="solid">Solid · crown cutoff</li><li class="tint">Tint · hook / subtitles</li><li class="gray">Gray · reserved platform chrome</li></ul>
+<div class="visual-cards"><figure class="diagram-card" data-surface="ig"><figcaption><strong>Instagram Reel</strong>1080 × 1920 · 9:16 · centered 3:4 profile rehearsal</figcaption><svg role="img" aria-label="Instagram Reel: native crop, head/crown, text and gray UI chrome" viewBox="0 0 270 480"><rect class="canvas" x="1" y="1" width="268" height="478" rx="5"></rect><rect class="crop" x="2" y="62" width="266" height="356" rx="0"></rect><line class="cutoff" x1="4" x2="266" y1="79.2" y2="79.2"></line><rect class="head-area" x="92" y="156" width="74" height="102" rx="4"></rect><path class="subject" d="M 82.5 284.76 Q 84 252.12 129 249.24 Q 174 252.12 175.5 284.76 Z"></path><ellipse class="subject" cx="129" cy="207" rx="30" ry="48"></ellipse><text class="svg-text" x="129" y="207">SUBJECT</text><rect class="svg-hook" x="24" y="65" width="186" height="85" rx="3"></rect><text class="svg-text" x="117" y="107.5">HOOK SAFE LANE</text><rect class="svg-copy" x="24" y="290" width="186" height="57.5" rx="3"></rect><text class="svg-text" x="117" y="318.75">SUBTITLE LANE</text><rect class="svg-ui" x="12" y="7" width="246" height="20" rx="3"></rect><text class="svg-ui-text" x="135" y="17">REELS / TOP NAV</text><rect class="svg-ui" x="226" y="173" width="38" height="29" rx="3"></rect><text class="svg-ui-text" x="245" y="187.5">Like</text><rect class="svg-ui" x="226" y="214" width="38" height="29" rx="3"></rect><text class="svg-ui-text" x="245" y="228.5">Reply</text><rect class="svg-ui" x="226" y="255" width="38" height="29" rx="3"></rect><text class="svg-ui-text" x="245" y="269.5">Send</text><rect class="svg-ui" x="226" y="296" width="38" height="29" rx="3"></rect><text class="svg-ui-text" x="245" y="310.5">Save</text><rect class="svg-ui" x="12" y="388" width="207" height="23" rx="3"></rect><text class="svg-ui-text" x="115.5" y="399.5">ACCOUNT / TITLE / CAPTION</text><rect class="svg-ui" x="12" y="418" width="108" height="21" rx="3"></rect><text class="svg-ui-text" x="66" y="428.5">AUDIO / SUBSCRIBE</text><rect class="svg-ui" x="12" y="452" width="246" height="21" rx="3"></rect><text class="svg-ui-text" x="135" y="462.5">BOTTOM NAVIGATION</text></svg></figure><figure class="diagram-card" data-surface="stack"><figcaption><strong>Instagram feed / carousel</strong>1080 × 1350 · 4:5 to tighter 3:4 profile tile</figcaption><svg role="img" aria-label="Instagram feed / carousel: native crop, head/crown, text and gray UI chrome" viewBox="0 0 270 337.5"><rect class="canvas" x="1" y="1" width="268" height="335.5" rx="5"></rect><rect class="crop" x="10.4375" y="2" width="249.125" height="333.5" rx="0"></rect><line class="cutoff" x1="12.4375" x2="257.562" y1="28.0125" y2="28.0125"></line><rect class="head-area" x="89.975" y="105" width="72.05" height="90.375" rx="4"></rect><path class="subject" d="M 81.0113 218.531 Q 82.4625 189.844 126 187.312 Q 169.537 189.844 170.989 218.531 Z"></path><ellipse class="subject" cx="126" cy="150.188" rx="29.025" ry="42.1875"></ellipse><text class="svg-text" x="126" y="150.188">SUBJECT</text><rect class="svg-hook" x="25" y="47.25" width="198" height="47.25" rx="3"></rect><text class="svg-text" x="124" y="70.875">HOOK SAFE LANE</text><rect class="svg-copy" x="25" y="222.75" width="188" height="30.375" rx="3"></rect><text class="svg-text" x="119" y="237.938">SUBTITLE LANE</text><rect class="svg-ui" x="213" y="12" width="43" height="22" rx="3"></rect><text class="svg-ui-text" x="234.5" y="23">1 / N</text><rect class="svg-ui" x="12" y="292.5" width="246" height="19" rx="3"></rect><text class="svg-ui-text" x="135" y="302">CAPTION / SLIDE OR PLAYER CONTROL</text><rect class="svg-ui" x="12" y="316.5" width="246" height="14" rx="3"></rect><text class="svg-ui-text" x="135" y="323.5">FEED FOOTER</text></svg></figure><figure class="diagram-card" data-surface="tt"><figcaption><strong>TikTok FYP / profile</strong>1080 × 1920 · cover and center 3:4 stress test</figcaption><svg role="img" aria-label="TikTok FYP / profile: native crop, head/crown, text and gray UI chrome" viewBox="0 0 270 480"><rect class="canvas" x="1" y="1" width="268" height="478" rx="5"></rect><rect class="crop" x="2" y="62" width="266" height="356" rx="0"></rect><line class="cutoff" x1="4" x2="266" y1="79.2" y2="79.2"></line><rect class="head-area" x="92" y="156" width="74" height="102" rx="4"></rect><path class="subject" d="M 82.5 284.76 Q 84 252.12 129 249.24 Q 174 252.12 175.5 284.76 Z"></path><ellipse class="subject" cx="129" cy="207" rx="30" ry="48"></ellipse><text class="svg-text" x="129" y="207">SUBJECT</text><rect class="svg-hook" x="25" y="75" width="176.25" height="76.25" rx="3"></rect><text class="svg-text" x="113.125" y="113.125">HOOK SAFE LANE</text><rect class="svg-copy" x="25" y="270" width="176.25" height="65" rx="3"></rect><text class="svg-text" x="113.125" y="302.5">SUBTITLE LANE</text><rect class="svg-ui" x="12" y="7" width="246" height="20" rx="3"></rect><text class="svg-ui-text" x="135" y="17">TOP TABS / SEARCH</text><rect class="svg-ui" x="226" y="173" width="38" height="29" rx="3"></rect><text class="svg-ui-text" x="245" y="187.5">Like</text><rect class="svg-ui" x="226" y="214" width="38" height="29" rx="3"></rect><text class="svg-ui-text" x="245" y="228.5">Chat</text><rect class="svg-ui" x="226" y="255" width="38" height="29" rx="3"></rect><text class="svg-ui-text" x="245" y="269.5">Share</text><rect class="svg-ui" x="226" y="296" width="38" height="29" rx="3"></rect><text class="svg-ui-text" x="245" y="310.5">Sound</text><rect class="svg-ui" x="12" y="388" width="207" height="23" rx="3"></rect><text class="svg-ui-text" x="115.5" y="399.5">ACCOUNT / TITLE / CAPTION</text><rect class="svg-ui" x="12" y="418" width="108" height="21" rx="3"></rect><text class="svg-ui-text" x="66" y="428.5">AUDIO / SUBSCRIBE</text><rect class="svg-ui" x="12" y="452" width="246" height="21" rx="3"></rect><text class="svg-ui-text" x="135" y="462.5">BOTTOM NAVIGATION</text></svg></figure><figure class="diagram-card" data-surface="ys"><figcaption><strong>YouTube Shorts</strong>1080 × 1920 · player, shelf and channel tab stress test</figcaption><svg role="img" aria-label="YouTube Shorts: native crop, head/crown, text and gray UI chrome" viewBox="0 0 270 480"><rect class="canvas" x="1" y="1" width="268" height="478" rx="5"></rect><rect class="crop" x="2" y="62" width="266" height="356" rx="0"></rect><line class="cutoff" x1="4" x2="266" y1="79.2" y2="79.2"></line><rect class="head-area" x="92" y="156" width="74" height="102" rx="4"></rect><path class="subject" d="M 82.5 284.76 Q 84 252.12 129 249.24 Q 174 252.12 175.5 284.76 Z"></path><ellipse class="subject" cx="129" cy="207" rx="30" ry="48"></ellipse><text class="svg-text" x="129" y="207">SUBJECT</text><rect class="svg-hook" x="25" y="65" width="181.25" height="82.5" rx="3"></rect><text class="svg-text" x="115.625" y="106.25">HOOK SAFE LANE</text><rect class="svg-copy" x="25" y="270" width="181.25" height="75" rx="3"></rect><text class="svg-text" x="115.625" y="307.5">SUBTITLE LANE</text><rect class="svg-ui" x="12" y="7" width="246" height="20" rx="3"></rect><text class="svg-ui-text" x="135" y="17">SHORTS HEADER</text><rect class="svg-ui" x="226" y="173" width="38" height="29" rx="3"></rect><text class="svg-ui-text" x="245" y="187.5">Like</text><rect class="svg-ui" x="226" y="214" width="38" height="29" rx="3"></rect><text class="svg-ui-text" x="245" y="228.5">Chat</text><rect class="svg-ui" x="226" y="255" width="38" height="29" rx="3"></rect><text class="svg-ui-text" x="245" y="269.5">Share</text><rect class="svg-ui" x="226" y="296" width="38" height="29" rx="3"></rect><text class="svg-ui-text" x="245" y="310.5">Remix</text><rect class="svg-ui" x="12" y="388" width="207" height="23" rx="3"></rect><text class="svg-ui-text" x="115.5" y="399.5">ACCOUNT / TITLE / CAPTION</text><rect class="svg-ui" x="12" y="418" width="108" height="21" rx="3"></rect><text class="svg-ui-text" x="66" y="428.5">AUDIO / SUBSCRIBE</text><rect class="svg-ui" x="12" y="452" width="246" height="21" rx="3"></rect><text class="svg-ui-text" x="135" y="462.5">BOTTOM NAVIGATION</text></svg></figure><figure class="diagram-card" data-surface="li"><figcaption><strong>LinkedIn feed / document</strong>1080 × 1350-equivalent · 4:5 to square stress test</figcaption><svg role="img" aria-label="LinkedIn feed / document: native crop, head/crown, text and gray UI chrome" viewBox="0 0 270 337.5"><rect class="canvas" x="1" y="1" width="268" height="335.5" rx="5"></rect><rect class="crop" x="2" y="35.75" width="266" height="266" rx="0"></rect><line class="cutoff" x1="4" x2="266" y1="47.25" y2="47.25"></line><rect class="head-area" x="89.975" y="105" width="72.05" height="90.375" rx="4"></rect><path class="subject" d="M 81.0113 218.531 Q 82.4625 189.844 126 187.312 Q 169.537 189.844 170.989 218.531 Z"></path><ellipse class="subject" cx="126" cy="150.188" rx="29.025" ry="42.1875"></ellipse><text class="svg-text" x="126" y="150.188">SUBJECT</text><rect class="svg-hook" x="25" y="47.25" width="198" height="47.25" rx="3"></rect><text class="svg-text" x="124" y="70.875">HOOK SAFE LANE</text><rect class="svg-copy" x="25" y="222.75" width="188" height="30.375" rx="3"></rect><text class="svg-text" x="119" y="237.938">SUBTITLE LANE</text><rect class="svg-ui" x="12" y="7" width="246" height="20" rx="3"></rect><text class="svg-ui-text" x="135" y="17">AUTHOR / FEED HEADER</text><rect class="svg-ui" x="12" y="292.5" width="246" height="19" rx="3"></rect><text class="svg-ui-text" x="135" y="302">CAPTION / SLIDE OR PLAYER CONTROL</text><rect class="svg-ui" x="12" y="316.5" width="246" height="14" rx="3"></rect><text class="svg-ui-text" x="135" y="323.5">FEED FOOTER</text></svg></figure><figure class="diagram-card" data-surface="li"><figcaption><strong>LinkedIn square</strong>1080 × 1080 · independently approved native alternate</figcaption><svg role="img" aria-label="LinkedIn square: native crop, head/crown, text and gray UI chrome" viewBox="0 0 270 270"><rect class="canvas" x="1" y="1" width="268" height="268" rx="5"></rect><line class="cutoff" x1="4" x2="266" y1="29" y2="29"></line><rect class="head-area" x="95.78" y="83.4" width="60.44" height="73.5" rx="4"></rect><path class="subject" d="M 90.009 174.825 Q 91.17 151.875 126 149.85 Q 160.83 151.875 161.991 174.825 Z"></path><ellipse class="subject" cx="126" cy="120.15" rx="23.22" ry="33.75"></ellipse><text class="svg-text" x="126" y="120.15">SUBJECT</text><rect class="svg-hook" x="25" y="37.8" width="198" height="37.8" rx="3"></rect><text class="svg-text" x="124" y="56.7">HOOK SAFE LANE</text><rect class="svg-copy" x="25" y="178.2" width="188" height="24.3" rx="3"></rect><text class="svg-text" x="119" y="190.35">SUBTITLE LANE</text><rect class="svg-ui" x="12" y="7" width="246" height="20" rx="3"></rect><text class="svg-ui-text" x="135" y="17">AUTHOR / FEED HEADER</text><rect class="svg-ui" x="12" y="225" width="246" height="19" rx="3"></rect><text class="svg-ui-text" x="135" y="234.5">CAPTION / SLIDE OR PLAYER CONTROL</text><rect class="svg-ui" x="12" y="249" width="246" height="14" rx="3"></rect><text class="svg-ui-text" x="135" y="256">FEED FOOTER</text></svg></figure><figure class="diagram-card" data-surface="wide"><figcaption><strong>YouTube long-form thumbnail</strong>Optional 1280 × 720 · separate design review at 160 × 90</figcaption><svg role="img" aria-label="YouTube long-form thumbnail: native crop, head/crown, text and gray UI chrome" viewBox="0 0 270 151.875"><rect class="canvas" x="1" y="1" width="268" height="149.875" rx="5"></rect><line class="cutoff" x1="4" x2="266" y1="6.075" y2="6.075"></line><rect class="head-area" x="32" y="25" width="70" height="75" rx="4"></rect><path class="subject" d="M 23.6 118.39 Q 25 94.93 67 92.86 Q 109 94.93 110.4 118.39 Z"></path><ellipse class="subject" cx="67" cy="62.5" rx="28" ry="34.5"></ellipse><text class="svg-text" x="67" y="62.5">SUBJECT</text><rect class="svg-hook" x="118" y="44" width="122" height="39" rx="3"></rect><text class="svg-text" x="179" y="63.5">TITLE AREA</text><rect class="svg-ui" x="12" y="7" width="246" height="13.1994" rx="3"></rect><text class="svg-ui-text" x="135" y="13.5997">SHELF HEADER</text><rect class="svg-ui" x="202" y="120.875" width="55" height="21" rx="3"></rect><text class="svg-ui-text" x="229.5" y="131.375">DURATION</text></svg></figure></div>
+<p>All controls are schematic. Expand captions and check the actual platform device, the clean render and the native profile or feed preview. Never bake these guides into creative.</p>
+</section>
+
+<h2 id="04-strategy-deep-dive">04 · Strategy deep dive</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Native job, formats and discovery</th>
+<th>Sustainable cadence and KPI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instagram</td>
+<td>[HOME BASE OR SECONDARY] · Stories, proof Reels, utility carousel and highlights</td>
+<td>[CADENCE / TIMEZONE / KPI]</td>
+</tr>
+<tr>
+<td>TikTok</td>
+<td>[CLEAN ADAPTATION / NEW OPEN / SEARCH LANGUAGE]</td>
+<td>[CAPACITY / RETENTION OR SHARES]</td>
+</tr>
+<tr>
+<td>YouTube Shorts</td>
+<td>[SEARCHABLE RETELLING / TITLE AND COVER]</td>
+<td>[CAPACITY / VIEWED OR SWIPED / RETENTION]</td>
+</tr>
+<tr>
+<td>LinkedIn</td>
+<td>[WORK-RELEVANT TAKEAWAY / NATIVE VIDEO, WRITTEN OR DOCUMENT]</td>
+<td>[CAPACITY / SUBSTANTIVE RESPONSES]</td>
+</tr>
+<tr>
+<td>Long-form or other</td>
+<td>[CONSENTED FORMAT / OPTIONAL OR NOT NOW]</td>
+<td>[CONDITION / OWNER]</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="one-calendar-media-intake-and-approval">One calendar, media intake and approval</h3>
+<ul>
+<li><strong>Calendar:</strong> [RELATIVE DAY / DATE AND TZ / SOURCE ID / PILLAR / SERIES / NATIVE FORMAT / ASSET VERSION / COPY / CTA / DESTINATION / ACCOUNT AUTHORIZATION / RIGHTS / APPROVAL / PERFORMANCE]. One row per destination; stagger only with explicit slot approval. Plan a filming block for scripted takes and one for scene/insert capture; add location or guest coverage only with capacity, releases and a fallback.</li>
+<li><strong>Media intake:</strong> owner-selected clean originals only; never ask for a full library or a login. Capture two hook takes, clean room tone, cutaways and a backup shot. Reject watermarks, inherited music or burned-in text; never reupload an old edit whole. Verify guest release, audio, inferred location and visible personal details. Record which changes and uses are permitted.</li>
+<li><strong>Native production:</strong> cut and review the clean master muted and with sound, then remake opener, title, crop, cover, CTA and metadata per channel. Hold contradictions, unclear audio, cut-off heads and unverified claims. For carousel/document layouts keep one outfit if the subject recurs; confirm slide order and alt text.</li>
+<li><strong>Batch and distribution:</strong> [PACK REVISION / EXACT ASSETS / NATIVE CAPTION / RIGHTS / CTA / LIVE DESTINATION / VERIFIED PLATFORM-ACCOUNT / SLOT]. Review weekly or every two to three days. Approve exact version, revise, hold or skip; identity, strategy and connector permissions are separate. Time or asset changes require reapproval. The Blotato stub is offline; never treat preview as a receipt.</li>
+</ul>
+<h3 id="community-and-escalation">Community and escalation</h3>
+<ol>
+<li>[HUMAN OWNER] monitors comments and messages on [CHANNELS / WINDOW]. Provide private suggested replies with thread context only on request. Keep drafts in the owner's voice, but owner manages actual replies; drop duplicate drafts when the owner replies.</li>
+<li>Distinguish a good-faith question from abuse. Respectfully address relevant details; don't solicit sensitive disclosures in public. Story use requires separate permission from the storyteller and owner. No unattended sending or collection.</li>
+<li>Escalate [THREATS / IMPERSONATION / CONSENT / HEALTH OR CRISIS / FINANCIAL OR LEGAL / GUESTS / PRESS / ACCOUNT ACCESS] privately. The owner decides block/report or other action. No account actions or disclosure by the agent.</li>
+</ol>
+<h3 id="measurement-and-weekly-feedback">Measurement and weekly feedback</h3>
+<p>Log [MATCHED BASELINE / ACCOUNT / FORMAT / OBJECTIVE / WINDOW] plus early hold, watch time, follows, saves/shares per eligible reach, meaningful responses and tracked next steps as appropriate. At 24h and seven days compare like with like; flag missing data and avoid causal claims. Vary one variable, hold pillar, length band and format where practicable, and record wins and misses. Repeat a consistent success, revise if downstream signal lags, or pause on rights/voice problems. Update the private bank and share only approved anonymized lessons.</p>
+<h2 id="05-launch-package-and-next-steps">05 · Launch package and next steps</h2>
+<h3 id="day-1-rehearsal-pinned-origin-reel">Day 1 rehearsal · pinned origin Reel</h3>
+<p>The times are editable production beats for a one-minute rehearsal, not a duration rule. Keep the hook live for 5–6s.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Window</th>
+<th>Visual and edit</th>
+<th>Spoken draft slot / evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–6s</td>
+<td>Moving, direct-to-camera opening</td>
+<td>[TRUE FIRST LINE / VISIBLE ACTION]</td>
+</tr>
+<tr>
+<td>6–15s</td>
+<td>Subject, optional cleared contextual insert</td>
+<td>[WHAT USED TO BE TRUE]</td>
+</tr>
+<tr>
+<td>15–26s</td>
+<td>Change or interruption</td>
+<td>[WHAT ACTUALLY HAPPENED]</td>
+</tr>
+<tr>
+<td>26–39s</td>
+<td>Text-free proof or contextual scene</td>
+<td>[DECISION / OBSERVABLE CONSEQUENCE]</td>
+</tr>
+<tr>
+<td>39–52s</td>
+<td>Back to face, room for the turn</td>
+<td>[WHAT CHANGED AND WHAT DIDN'T]</td>
+</tr>
+<tr>
+<td>52–60s</td>
+<td>End on the person or live evidence</td>
+<td>[ONE CTA OR QUESTION]</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="day-2-rehearsal-six-slide-carousel">Day 2 rehearsal · six-slide carousel</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Slide</th>
+<th>Function</th>
+<th>Placeholder / check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Cover with one promise</td>
+<td>[SHORT ORIGINAL HEADLINE / 3:4 CROP]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Situation</td>
+<td>[WHAT WAS TRUE]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tension</td>
+<td>[EXPECTATION OR COST]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Decision and proof</td>
+<td>[WHAT IS SHOWN AND CLEARED]</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Payoff</td>
+<td>[WHAT THE VIEWER CAN USE]</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Next step</td>
+<td>[ONE CTA / ALT TEXT / DESTINATION]</td>
+</tr>
+</tbody>
+</table></div>
+<p>[OFFER OR QUOTE RIGHTS / FALLBACK ORIGINAL COPY / ONE OUTFIT / ORDER / CAPTIONS / EXPORT QA]. If any quote, photo or clip lacks verified permission, use an original owner-approved alternative or hold instead of copying it.</p>
+<h3 id="week-1-relative-draft-calendar">Week 1 · relative draft calendar</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Creative job</th>
+<th>Native production</th>
+<th>Optional approved adaptation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day 1</td>
+<td>[ORIGIN]</td>
+<td>[PINNED REEL]</td>
+<td>[SHORT OR WRITTEN NATIVE CUT]</td>
+</tr>
+<tr>
+<td>Day 2</td>
+<td>[USEFUL REFRAME]</td>
+<td>[CAROUSEL]</td>
+<td>[DOCUMENT IF APPROVED]</td>
+</tr>
+<tr>
+<td>Day 3</td>
+<td>[PRACTICE OR TEST]</td>
+<td>[SHORT OR SWIPE]</td>
+<td>[NATIVE DEMO]</td>
+</tr>
+<tr>
+<td>Day 4</td>
+<td>[PROFILE PROMISE]</td>
+<td>[PIN / VERIFIED ART]</td>
+<td>[WRITTEN INSIGHT]</td>
+</tr>
+<tr>
+<td>Day 5</td>
+<td>[SOLO STORY / ONLY CLEARED GUEST]</td>
+<td>[NATIVE VIDEO]</td>
+<td>[NEW OPENING]</td>
+</tr>
+<tr>
+<td>Day 6</td>
+<td>[VISIBLE PROOF]</td>
+<td>[TEXT-FREE SELECTS / NEW EDIT]</td>
+<td>[IF AUDIO RIGHTS CLEAR]</td>
+</tr>
+<tr>
+<td>Day 7</td>
+<td>[REFLECTION / NEXT BATCH REVIEW]</td>
+<td>[TEXT OR STORY]</td>
+<td>[PRIVATE REVIEW ONLY]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reusable inventory:</strong> [ASSET OR SOURCE ID / OWNER / RIGHTS / EDIT LIMITS / PROOF REALITY / BACKUP / RETIRE DATE]. Keep relative slots, not scheduling authority. Resolve [OPEN STORIES / RENDER / BIO / OWNER / RELEASES / TESTED OFFER / TIMEZONE], review actual native variants, and seek approval of the initial exact pack.</p>
+<h2 id="what-we-don-t-do">What We Don't Do</h2>
+<p>No invented stories, credentials, plot resolution or reactions. No clipped statements, unauthorized comparisons, private names or images, employer or money disclosures without permission, fake scarcity, moralizing or unsupported health, financial, legal or scientific claims. No fake first-person certainty, synthetic likeness, cloned voice, borrowed identity or copied design. No edits that blur source ownership, burning UI overlays into the footage, bulk engagement, unattended messaging, unallowlisted accounts, scheduling from a bank, or changes after approval without exact reapproval. No shareable source inventory, raw analytics, identifiers or client information. Brand-specific red lines: [TOPICS / WORDS / CLAIMS / SCENES / ESCALATION].</p>
+
+<footer><a href="../real-footage-brand-strategy.template.md">Markdown edition</a> · <a href="../../brand/brand.html">Private brand.html</a> · Blank strategy, not authorization to publish.</footer>
+</main>
+</body>
+</html>

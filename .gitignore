@@ -1,0 +1,10 @@
+/.env
+/.env.*
+!/.env.example
+/config/allowlist.yaml
+/config/denylist.local.txt
+/private/
+/brand/*
+!/brand/README.md
+__pycache__/
+*.py[cod]
