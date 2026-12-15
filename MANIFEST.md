@@ -4,7 +4,7 @@
 |---|---|
 | README.md, SETUP.md, MANIFEST.md | Quick start, runner/configuration instructions and inventory |
 | AGENTS.md, AGENT_INSTRUCTIONS.md | Canonical rules and alternate entry point |
-| brand/README.md | Where to place your existing private brand.html; no completed guide is shipped |
+| brand/README.md | How to share your existing brand.html privately; no completed guide is shipped |
 | templates/01-onboarding-interview.md | Nine rounds with AI Avatar and Real-Footage / Personal paths |
 | templates/02-brand-strategy-template.md | Fillable canonical strategy and exclusions |
 | templates/03-visual-and-framing-spec.md | Platform overlays, profile previews, head crops and identity lock |
@@ -20,4 +20,4 @@
 | tests/test_helpers.py, tests/test_strategy_templates.py | Standard-library tests for helpers and template integrity |
 | .env.example, .gitignore, LICENSE | Empty runtime example, private-file exclusions and MIT terms |
 
-The only external URL is the authorized public clone command in README.md and SETUP.md. The archive contains no configured destinations, live integration, completed strategy or private workspace. Copy it, then fill context privately.
+The only external URL is the public GitHub repository link in README.md and SETUP.md. The bundle contains no configured destinations, live integration, completed strategy or private workspace. Share the link with your agent, then fill context privately.

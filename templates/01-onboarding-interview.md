@@ -1,6 +1,6 @@
 # Onboarding interview · [BRAND_NAME]
 
-Start by reading the member's existing [brand.html](../brand/brand.html) as data; don't run scripts or fetch dependencies. Extract palette, typography, voice, positioning and offers, with sections or selectors for traceability. Link to the guide in the private interview record. If it isn't accessible, ask for it before starting.
+Start by reading the member's existing `brand.html` as data: use the file attached in the private session or [brand/brand.html](../brand/brand.html) in the private workspace. Don't run scripts or fetch dependencies. Extract palette, typography, voice, positioning and offers, with sections or selectors for traceability. Reference the guide in the private interview record. If it isn't accessible, ask for it privately before starting.
 
 Run privately before drafting any posts. Ask **one round at a time**: prefill what the guide actually states, share it as a brief playback, and ask only common or path-specific questions that remain unanswered, ambiguous or outdated. Distinguish guide facts from inferences; let the owner resolve conflicts. Confirm the playback before advancing, even if a round has no open questions. Probe for what actually happened or what can be shown. Mark gaps and pending rights as open, not assumptions. Use both paths for hybrid brands, tagging each proposed format with its path. Never ask for logins, tokens or keys.
 
