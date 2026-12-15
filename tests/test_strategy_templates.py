@@ -75,6 +75,31 @@ class StrategyTests(unittest.TestCase):
         self.assertEqual(len(rounds), 9)
         self.assertTrue(all("**May prefill:**" in item for item in rounds))
 
+    def test_connector_onboarding_is_linked_from_the_intake_flow(self):
+        for path, link in (
+            ("README.md", "templates/06-connectors-onboarding.md"),
+            ("SETUP.md", "templates/06-connectors-onboarding.md"),
+            ("AGENTS.md", "templates/06-connectors-onboarding.md"),
+            ("prompts/interview-kickoff.md", "../templates/06-connectors-onboarding.md"),
+            ("templates/01-onboarding-interview.md", "06-connectors-onboarding.md"),
+        ):
+            with self.subTest(path=path):
+                entry = ROOT / path
+                self.assertIn(f"]({link})", entry.read_text(encoding="utf-8"))
+                self.assertTrue((entry.parent / link).is_file())
+
+    def test_connector_onboarding_covers_choice_and_unverified_destinations(self):
+        guide = (ROOT / "templates/06-connectors-onboarding.md").read_text(encoding="utf-8")
+        for outcome, instructions in (
+            ("choice", ("Zernio or Blotato", "Zernio dashboard", "Blotato dashboard")),
+            ("verified", ("exact connector account ID", "private allowlist", "Do not send or schedule a test post")),
+            ("deferred", ("hasn't chosen one", "does not prevent eligible drafts")),
+            ("blocked", ("disconnected, mismatched or the format is unsupported", "leave that destination disabled")),
+        ):
+            with self.subTest(outcome=outcome):
+                for instruction in instructions:
+                    self.assertIn(instruction, guide)
+
 
 if __name__ == "__main__":
     unittest.main()

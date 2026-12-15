@@ -75,3 +75,5 @@ Run privately before drafting any posts. Ask **one round at a time**: prefill wh
 - **A:** Confirm avatar identity lock, references, disclosures, provenance and the person who accepts or rejects drift.
 - **B:** Confirm personal boundaries, consent, filming capacity and footage fallback.
 - **Capture:** Owner's requested edits or explicit decision on the exact strategy revision, open issues, first review slot and approver. Keep this interview record private. Transfer only decisions into the [canonical template](02-brand-strategy-template.md). Hold drafts and queue planning until strategy approval; first concepts here do not count as post drafts or approvals.
+
+After the owner approves the exact strategy revision, move to [Connectors onboarding](06-connectors-onboarding.md). This is a separate setup step for either creative path, not an interview round or permission to publish.
