@@ -11,6 +11,7 @@
 | templates/04-hook-and-pillar-playbook.md | Pillar design, original hooks and performance learning |
 | templates/05-video-and-carousel-workflows.md | Production, review and handoff |
 | templates/06-connectors-onboarding.md | Post-strategy choice of Zernio or Blotato and private destination verification |
+| templates/07-creative-tool-selection.md | Round 7 comparison of creative tools, pricing and fit by path |
 | templates/ai-avatar-brand-strategy.template.md | Full AI Avatar strategy, from pillar and hook design to identity lock, native cuts and delivery |
 | templates/real-footage-brand-strategy.template.md | Full Real-Footage / Personal strategy, from filming and community to a draft launch package |
 | templates/html/ai-avatar-brand-strategy.template.html, templates/html/real-footage-brand-strategy.template.html | Self-contained illustrated editions with neutral profile grids, cover/continuity and crop/chrome diagrams |

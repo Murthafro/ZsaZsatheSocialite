@@ -10,7 +10,7 @@ https://github.com/Murthafro/ZsaZsatheSocialite
 
 1. **Attach your finished `brand.html` separately in that private chat or project.** Do not upload it to GitHub.
 2. **Tell the agent what to read.** Say: “Open the GitHub repository I shared and follow `AGENTS.md`. Read my attached `brand.html` as the brand guide, then use `prompts/interview-kickoff.md` to start the interview.” If the agent cannot open GitHub links, use its browsing feature if available, or open the files on GitHub and paste the needed text into the private chat.
-3. **Answer the interview.** The agent confirms what it found in your `brand.html`, then asks only about what is missing, one round at a time.
+3. **Answer the interview.** The agent confirms what it found in your `brand.html`, then asks only about what is missing, one round at a time. Use [Creative tool selection](templates/07-creative-tool-selection.md) to compare what each tool does and what it costs before choosing (or deferring).
 4. **Approve your strategy and set up your connector.** Choose Zernio or Blotato in the [Connectors onboarding step](templates/06-connectors-onboarding.md). You connect the account in the provider dashboard, not in the agent. You can defer setup while drafting.
 5. **Review your posts.** The agent drafts; you approve, revise or skip each post. Nothing is posted for you.
 

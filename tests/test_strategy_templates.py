@@ -88,6 +88,41 @@ class StrategyTests(unittest.TestCase):
                 self.assertIn(f"]({link})", entry.read_text(encoding="utf-8"))
                 self.assertTrue((entry.parent / link).is_file())
 
+    def test_creative_tool_selection_is_linked_from_round_seven(self):
+        picker = ROOT / "templates/07-creative-tool-selection.md"
+        self.assertTrue(picker.is_file())
+        for path, link in (
+            ("README.md", "templates/07-creative-tool-selection.md"),
+            ("SETUP.md", "templates/07-creative-tool-selection.md"),
+            ("AGENTS.md", "templates/07-creative-tool-selection.md"),
+            ("prompts/interview-kickoff.md", "../templates/07-creative-tool-selection.md"),
+        ):
+            with self.subTest(path=path):
+                self.assertIn(f"]({link})", (ROOT / path).read_text(encoding="utf-8"))
+        self.assertIn("templates/07-creative-tool-selection.md", (ROOT / "MANIFEST.md").read_text(encoding="utf-8"))
+        interview = (ROOT / "templates/01-onboarding-interview.md").read_text(encoding="utf-8")
+        round_seven = interview.split("## Round 7", 1)[1].split("## Round 8", 1)[0]
+        self.assertIn("](07-creative-tool-selection.md)", round_seven)
+        self.assertIn("deferred status", round_seven)
+
+    def test_creative_tool_selection_compares_costs_and_handles_deferral(self):
+        guide = (ROOT / "templates/07-creative-tool-selection.md").read_text(encoding="utf-8")
+        for provider, capability, price in (
+            ("Hedra", "Talking character", "Play Basic ~$"),
+            ("HeyGen", "Scripted talking-head", "Creator ~$"),
+            ("Higgsfield", "Cinematic image-to-video", "Starter ~$"),
+            ("Nano Banana (Google Gemini)", "does not generate a speaking video", "Google AI Pro ~$"),
+        ):
+            with self.subTest(provider=provider):
+                row = next((line for line in guide.splitlines() if line.startswith(f"| {provider} |")), "")
+                self.assertIn(capability, row)
+                self.assertIn(price, row)
+        self.assertIn("Verify live pricing", guide)
+        self.assertIn("For Real-Footage / Personal, start with the owner's existing editor", guide)
+        self.assertIn("hold anything that depends on the unchosen tool", guide)
+        self.assertIn("Do not request credentials", guide)
+        self.assertIn("**Private record:**", guide)
+
     def test_connector_onboarding_covers_choice_and_unverified_destinations(self):
         guide = (ROOT / "templates/06-connectors-onboarding.md").read_text(encoding="utf-8")
         for outcome, instructions in (

@@ -58,7 +58,8 @@ Run privately before drafting any posts. Ask **one round at a time**: prefill wh
 - Where is the audience already active? Select a primary channel and describe each additional channel's job or mark it “not now.” What native formats, cadence, timezone and weekly review slot are sustainable? Which events, teaching themes or releases affect timing? Who handles replies and escalation?
 - **A:** Where can we reliably meet disclosure and format requirements? Who owns render and consistency QA?
 - **B:** Which channels fit filming and editing capacity? Who handles on-camera availability and release forms?
-- **Capture:** Channels, production and review commitments, native formats, calendar, escalation owner. Put account verification after strategy approval, outside the interview.
+- Use [Creative tool selection](07-creative-tool-selection.md) to compare tools and pricing for the confirmed formats and budget. For a hybrid, identify the tool for each job.
+- **Capture:** Channels, production and review commitments, native formats, calendar, escalation owner, and creative tool choice or deferred status. Put publishing connector setup and account verification after strategy approval, outside the interview.
 
 ## Round 8 — Test the next step
 

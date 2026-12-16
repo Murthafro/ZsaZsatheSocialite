@@ -16,6 +16,8 @@ Attach the member's **existing, completed** `brand.html` separately in the priva
 
 Keep the blank Markdown and HTML strategies in sync if you maintain both. Choose one as the working strategy per path, copy it privately and update its brand guide link if you move the copy. For a hybrid, use the common strategy as the owner-approved record and label each creative treatment with its path.
 
+During Round 7, use [Creative tool selection](templates/07-creative-tool-selection.md) to compare editors, image and video tools against your formats and budget. Confirm the provider's live pricing before buying anything. This choice is separate from the publishing connector.
+
 If your agent cannot execute Python, use the templates and conduct the validation steps manually. The scripts are optional, not part of onboarding. For operators already working with a local copy, they require Python 3.9+ with no packages. From the repository root:
 
 ```sh
