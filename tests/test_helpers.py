@@ -138,10 +138,10 @@ class LeakTests(unittest.TestCase):
         ]
         self.assertEqual(len(audit(entries, ["forbidden"])[1]), 3)
 
-    def test_public_clone_exception_is_exact_and_scoped(self):
-        url = "https:" + "//github.com/public-owner/example.git"
-        line = f"git clone {url} social-media-agent".encode()
-        terms = ["public-owner", "example.git"]
+    def test_public_repo_link_exception_is_exact_and_scoped(self):
+        url = "https:" + "//github.com/public-owner/example"
+        line = url.encode()
+        terms = ["public-owner", "example"]
         approved = [("README.md", line), ("SETUP.md", line)]
         self.assertEqual(audit(approved, terms, url), (2, []))
         self.assertEqual(len(audit(approved, terms)[1]), 2)
@@ -149,12 +149,20 @@ class LeakTests(unittest.TestCase):
             ("templates/README.md", line),
             ("AGENTS.md", line),
             ("README.md", line + b" extra"),
+            ("README.md", b"git clone " + line),
             ("README.md", line.replace(b"public-owner", b"PUBLIC-OWNER")),
             ("README.md", line + b"\n" + line),
             ("README.md", line + b"\n" + b"public-owner"),
         ):
             with self.subTest(path=path, content=content):
                 self.assertEqual(len(audit([(path, content)], terms, url)[1]), 1)
+
+    def test_public_repo_link_exception_rejects_invalid_urls(self):
+        url = "https:" + "//github.com/public-owner/example"
+        for invalid_url in ("", url + "/tree/main", url + "?private=value"):
+            with self.subTest(url=invalid_url):
+                with self.assertRaises(ValueError):
+                    audit([("README.md", url.encode())], ["forbidden"], invalid_url)
 
     def test_clean_files_and_redacted_findings(self):
         terms = ["example-forbidden-name"]

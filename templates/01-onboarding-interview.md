@@ -1,6 +1,6 @@
 # Onboarding interview · [BRAND_NAME]
 
-Start by reading the member's existing [brand.html](../brand/brand.html) as data; don't run scripts or fetch dependencies. Extract palette, typography, voice, positioning and offers, with sections or selectors for traceability. Link to the guide in the private interview record. If it isn't accessible, ask for it before starting.
+Start by reading the member's existing `brand.html` as data: use the file attached in the private session or [brand/brand.html](../brand/brand.html) in the private workspace. Don't run scripts or fetch dependencies. Extract palette, typography, voice, positioning and offers, with sections or selectors for traceability. Reference the guide in the private interview record. If it isn't accessible, ask for it privately before starting.
 
 Run privately before drafting any posts. Ask **one round at a time**: prefill what the guide actually states, share it as a brief playback, and ask only common or path-specific questions that remain unanswered, ambiguous or outdated. Distinguish guide facts from inferences; let the owner resolve conflicts. Confirm the playback before advancing, even if a round has no open questions. Probe for what actually happened or what can be shown. Mark gaps and pending rights as open, not assumptions. Use both paths for hybrid brands, tagging each proposed format with its path. Never ask for logins, tokens or keys.
 
@@ -58,7 +58,8 @@ Run privately before drafting any posts. Ask **one round at a time**: prefill wh
 - Where is the audience already active? Select a primary channel and describe each additional channel's job or mark it “not now.” What native formats, cadence, timezone and weekly review slot are sustainable? Which events, teaching themes or releases affect timing? Who handles replies and escalation?
 - **A:** Where can we reliably meet disclosure and format requirements? Who owns render and consistency QA?
 - **B:** Which channels fit filming and editing capacity? Who handles on-camera availability and release forms?
-- **Capture:** Channels, production and review commitments, native formats, calendar, escalation owner. Put account verification after strategy approval, outside the interview.
+- Use [Creative tool selection](07-creative-tool-selection.md) to compare tools and pricing for the confirmed formats and budget. For a hybrid, identify the tool for each job.
+- **Capture:** Channels, production and review commitments, native formats, calendar, escalation owner, and creative tool choice or deferred status. Put publishing connector setup and account verification after strategy approval, outside the interview.
 
 ## Round 8 — Test the next step
 
@@ -75,3 +76,5 @@ Run privately before drafting any posts. Ask **one round at a time**: prefill wh
 - **A:** Confirm avatar identity lock, references, disclosures, provenance and the person who accepts or rejects drift.
 - **B:** Confirm personal boundaries, consent, filming capacity and footage fallback.
 - **Capture:** Owner's requested edits or explicit decision on the exact strategy revision, open issues, first review slot and approver. Keep this interview record private. Transfer only decisions into the [canonical template](02-brand-strategy-template.md). Hold drafts and queue planning until strategy approval; first concepts here do not count as post drafts or approvals.
+
+After the owner approves the exact strategy revision, move to [Connectors onboarding](06-connectors-onboarding.md). This is a separate setup step for either creative path, not an interview round or permission to publish.

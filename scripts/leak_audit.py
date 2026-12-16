@@ -14,18 +14,17 @@ PATTERNS = {
     "embedded media": r"\bdata:(?:image|audio|video|application|font)/",
 }
 PATTERNS = {label: re.compile(pattern, re.IGNORECASE) for label, pattern in PATTERNS.items()}
-CLONE_DOCS = {"README.md", "SETUP.md"}
+PUBLIC_LINK_DOCS = {"README.md", "SETUP.md"}
 ARCHIVE_PREFIX = "whitelabeled-social-media-agent/"
 
 
-def audit(entries, terms, public_clone_url=None):
-    clone_line = None
-    if public_clone_url is not None:
-        if not re.fullmatch("https:" + r"//github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+\.git", public_clone_url):
-            raise ValueError("expected a public GitHub clone URL")
-        clone_line = f"git clone {public_clone_url} social-media-agent"
+def audit(entries, terms, public_repo_url=None):
+    if public_repo_url is not None and not re.fullmatch(
+        "https:" + r"//github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", public_repo_url
+    ):
+        raise ValueError("expected a public GitHub repository URL")
     deny = re.compile("|".join(re.escape(term) for term in terms), re.IGNORECASE)
-    clone_docs = CLONE_DOCS.copy()
+    public_link_docs = PUBLIC_LINK_DOCS.copy()
     files = 0
     hits = []
     for name, raw in entries:
@@ -47,8 +46,8 @@ def audit(entries, terms, public_clone_url=None):
             hits.append(f"file {files}: binary or non-UTF-8 content needs manual review")
             continue
         for line_number, line in enumerate(body.splitlines(), 1):
-            if name in clone_docs and line == clone_line:
-                clone_docs.remove(name)
+            if name in public_link_docs and line == public_repo_url:
+                public_link_docs.remove(name)
                 continue
             labels = [label for label, pattern in PATTERNS.items() if pattern.search(line)]
             if deny.search(line):
@@ -80,7 +79,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", type=Path, help="release directory or zip")
     parser.add_argument("--denylist", type=Path, required=True, help="private terms, one per line")
-    parser.add_argument("--public-clone-url", help="exact public URL allowed in the two root install commands")
+    parser.add_argument("--public-repo-url", help="exact public GitHub link allowed once in each root setup document")
     args = parser.parse_args()
     try:
         terms = [
@@ -90,10 +89,10 @@ def main():
         if not terms or not any(not (term.startswith("[") and term.endswith("]")) for term in terms):
             raise ValueError("populate the private denylist before scanning")
         if args.target.is_dir():
-            files, hits = audit(directory_entries(args.target), terms, args.public_clone_url)
+            files, hits = audit(directory_entries(args.target), terms, args.public_repo_url)
         else:
             with ZipFile(args.target) as archive:
-                files, hits = audit(zip_entries(archive), terms, args.public_clone_url)
+                files, hits = audit(zip_entries(archive), terms, args.public_repo_url)
         if not files:
             raise ValueError("no release files found")
     except (OSError, ValueError, RuntimeError, BadZipFile) as error:
