@@ -1,6 +1,6 @@
 # Creative tool selection · [BRAND_NAME]
 
-Run this step privately in Round 7, after confirming the creative path and first channel's formats. The owner chooses a tool or defers. These tools make or edit assets; Zernio and Blotato are a separate choice for distribution after strategy approval.
+Run this step privately in Round 7, after confirming the creative path and first channel's formats. The owner chooses a tool or defers. These tools make or edit assets; [publishing connectors](06-connectors-onboarding.md) are a separate choice for distribution after strategy approval.
 
 ## Compare tools and prices
 
