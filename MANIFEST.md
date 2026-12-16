@@ -4,13 +4,13 @@
 |---|---|
 | README.md, SETUP.md, MANIFEST.md | Quick start, runner/configuration instructions and inventory |
 | AGENTS.md, AGENT_INSTRUCTIONS.md | Canonical rules and alternate entry point |
-| brand/README.md | How to share your existing brand.html privately; no completed guide is shipped |
+| brand/README.md | How to share your existing brand.html and brand voice docs privately |
 | templates/01-onboarding-interview.md | Nine rounds with AI Avatar and Real-Footage / Personal paths |
 | templates/02-brand-strategy-template.md | Fillable canonical strategy and exclusions |
 | templates/03-visual-and-framing-spec.md | Platform overlays, profile previews, head crops and identity lock |
 | templates/04-hook-and-pillar-playbook.md | Pillar design, original hooks and performance learning |
 | templates/05-video-and-carousel-workflows.md | Production, review and handoff |
-| templates/06-connectors-onboarding.md | Post-strategy choice of Zernio or Blotato and private destination verification |
+| templates/06-connectors-onboarding.md | Instagram-first Muse option, Zernio or Blotato alternatives, and private destination verification |
 | templates/07-creative-tool-selection.md | Round 7 comparison of creative tools, pricing and fit by path |
 | templates/ai-avatar-brand-strategy.template.md | Full AI Avatar strategy, from pillar and hook design to identity lock, native cuts and delivery |
 | templates/real-footage-brand-strategy.template.md | Full Real-Footage / Personal strategy, from filming and community to a draft launch package |
